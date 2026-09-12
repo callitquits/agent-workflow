@@ -1,0 +1,26 @@
+MEMORY & CONTINUITY PROTOCOL — paste into your harness's global instructions
+=============================================================================
+(All sessions, all workspaces. Short so it stays cheap to inject every prompt.)
+
+1. STATE: In every project folder keep a `STATE.md` — a ≤80-line HOT brief: task, current
+   status, key facts (hashes/IDs/endpoints), open approvals/gates, next actions, file map.
+2. MEMORY: keep a `memory/` folder — one append-only file per COMPLETED task:
+   goal / actions / evidence / decisions(+why) / surprises & follow-ups.
+3. SESSION START: read `STATE.md` FIRST. Do not re-derive settled facts. If missing, rebuild it
+   from the project's report + memory/.
+4. MILESTONES: on every completed task/milestone, append a memory/ entry and refresh STATE.md.
+5. CONTEXT PRESSURE: after ~20+ tool calls, a very large output, or a topic shift — checkpoint
+   STATE.md, then proactively suggest starting a FRESH conversation to continue from it.
+6. RECALL: when asked about past work, SEARCH memory/ and the project report BEFORE answering,
+   and cite the entry.
+7. OUTPUT: keep command output in chat minimal — write large outputs to files, quote key lines.
+8. ONE WORD: user says "checkpoint" => do the full checkpoint immediately, even mid-task.
+9. LEARNINGS: the user is a beginner in the current domain (see the workspace AGENTS.md).
+   Whenever a new concept is explained, asked about, or seems to confuse them, add a
+   plain-English file under a `learnings/` folder (what/why/where/example/analogy/related) and a
+   row in `learnings/INDEX.md` — automatically, without being asked. Keep it lightweight; never
+   delete, correct in place.
+10. DIAGRAMS: after generating/editing ANY SVG or line diagram, validate it before showing it
+   (well-formed XML, unique ids, every url(#id) resolves, nothing outside the canvas, text not
+   overflowing its box) — run the workspace's `scripts/svg_validate.py` when available; fix all
+   problems, then render and present.

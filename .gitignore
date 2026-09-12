@@ -1,0 +1,42 @@
+# --- Shared toolchain: keep docs + wrappers in git, not the binaries ---
+tools/*
+!tools/README.md
+!tools/bin/
+!tools/bin/**
+
+# --- Regenerable build artifacts (adjust per language/stack) ---
+projects/**/work/
+projects/**/build/
+projects/**/node_modules/
+projects/**/.gradle/
+projects/**/.idea/
+projects/**/local.properties
+dist/
+*.egg-info/
+
+# --- Secrets / signing material (NEVER commit) ---
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.p12.bak
+id_rsa
+id_ed25519
+*.key
+.env
+.env.*
+
+# --- Python bytecode cache (regenerable) ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
+
+# --- Misc ---
+*.log
+*.tmp
+*.bak

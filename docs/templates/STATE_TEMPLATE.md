@@ -30,6 +30,8 @@ Resume from <workspace>. Read STATE.md first, then <top Next-action>. <one line:
 ```
 Current fill-in: <keep this one line current at every checkpoint>
 
+**MUST PRESERVE: modified files · open RED gates + approval wording · next action · hashes/IDs.**
+
 ## File map
 - `REPORT.md` — <what's inside (findings count, health, work log)>
 - `memory/` — <N entries, latest: <slug>>

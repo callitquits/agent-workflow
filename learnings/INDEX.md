@@ -16,12 +16,15 @@
 ## Reading order (the gentle path)
 1. [What is a sandbox workspace?](001-what-is-a-sandbox-workspace.md) — why work lives in one
    folder, and why the agent can't touch anything outside it
+2. [Context refresh in the same chat](002-context-refresh-in-the-same-chat.md) — why your
+   context gauge can reset mid-chat (Bionic overflow handoff), and why files beat chat
 
 ## Index (all files)
 
 | # | File | One-line summary | Added |
 |---|------|------------------|-------|
-| 001 | [what-is-a-sandbox-workspace](001-what-is-a-sandbox-workspace.md) | A self-contained folder with its own rules; the agent is walled in, your data stays put | YYYY-MM-DD |
+| 001 | [what-is-a-sandbox-workspace](001-what-is-a-sandbox-workspace.md) | A self-contained folder with its own rules; the agent is walled in, your data stays put | 2026-09-13 |
+| 002 | [context-refresh-in-the-same-chat](002-context-refresh-in-the-same-chat.md) | Bionic's overflow handoff resets context mid-chat — a lossy safety net, not a triggerable tool | 2026-09-13 |
 
 ## Architecture of this folder
 ```

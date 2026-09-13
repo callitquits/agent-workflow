@@ -9,8 +9,11 @@ MEMORY & CONTINUITY PROTOCOL — paste into your harness's global instructions
 3. SESSION START: read `STATE.md` FIRST. Do not re-derive settled facts. If missing, rebuild it
    from the project's report + memory/.
 4. MILESTONES: on every completed task/milestone, append a memory/ entry and refresh STATE.md.
-5. CONTEXT PRESSURE: after ~20+ tool calls, a very large output, or a topic shift — checkpoint
-   STATE.md, then proactively suggest starting a FRESH conversation to continue from it.
+5. CONTEXT PRESSURE (STRICT): at EVERY checkpoint (~20+ tool calls, a large output, a topic
+   shift, or any task boundary) EMIT this block — it is mandatory, skipping it is a protocol
+   violation:  🔁 CONTEXT: <N> calls since last checkpoint · gauge ~<X>% (ask the user if you
+   can't read it) · <OK|HEAVY>. If HEAVY (gauge ≳50%, or the user says it's growing), you MUST
+   offer a fresh conversation and hand over the ready-to-paste resume prompt from STATE.md.
 6. RECALL: when asked about past work, SEARCH memory/ and the project report BEFORE answering,
    and cite the entry.
 7. OUTPUT: keep command output in chat minimal — write large outputs to files, quote key lines.

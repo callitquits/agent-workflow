@@ -24,6 +24,12 @@
 ## Next actions (ordered)
 1. <concrete next step — exact command / file:line / pending decision>
 
+## Resume prompt (paste into a FRESH chat when 🔁 CONTEXT says HEAVY)
+```
+Resume from <workspace>. Read STATE.md first, then <top Next-action>. <one line: what changed since the last checkpoint>.
+```
+Current fill-in: <keep this one line current at every checkpoint>
+
 ## File map
 - `REPORT.md` — <what's inside (findings count, health, work log)>
 - `memory/` — <N entries, latest: <slug>>

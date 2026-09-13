@@ -209,6 +209,15 @@ design, tier table, and templates live in [docs/MEMORY_ARCHITECTURE.md](docs/MEM
 - Checkpoint at **every task boundary** and after **~20 tool calls**, whichever comes first.
 - Watch the harness **Context** gauge. At **~50% of the window**, checkpoint and
   **proactively offer a fresh session** to continue from `STATE.md`.
+- **MANDATORY context block — hard rule, emitted at EVERY checkpoint, no exceptions:**
+  ```
+  🔁 CONTEXT: <N> calls since last checkpoint · gauge ~<X>% (ask the user if you can't read it) · <OK | HEAVY>
+  ```
+  If **HEAVY** (gauge ≳ 50%, or the user says it's growing) the agent **must** offer a fresh
+  session and hand over the ready-to-paste resume prompt from the STATE file ("Resume prompt"
+  section; `docs/templates/STATE_TEMPLATE.md`). Skipping this block is a protocol violation
+  (rule hardened 2026-09-13 after a recorded breach in the droid workspace — see
+  `droid:memory/2026-09-13-006-context-pressure-rule.md`).
 - A fresh session then costs at most the *un-checkpointed delta* — not hours. A retry button does
   **not** recover a dead session (it re-sends the same oversized context), so the defense is
   *never travelling far from a checkpoint* + a window big enough for the task.

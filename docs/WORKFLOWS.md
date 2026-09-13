@@ -35,6 +35,7 @@ is identical across lanes.
 ```
 1.  🟢 Identity        who signed / published the artifact? (signature, manifest, provenance)
 2.  🟢 Decompile       unpack to readable form into work/   (e.g. jadx/apktool for Android, objdump for native)
+3b. 🟢 Symbol map      generate a class/method index → analysis/symbols.txt (e.g. `scripts/gen_symbol_map.py` for Java); **grep IT before reading full files** (AGENTS.md §7)
 3.  🟢 Pattern sweep   grep/scan the tree for:
       - exfiltration:  network sinks, base64 blobs, hex runs, XOR loops, dynamic code loaders
       - secrets:       api[_-]?key, AKIA[0-9A-Z]{16}, -----BEGIN, Bearer, hardcoded creds

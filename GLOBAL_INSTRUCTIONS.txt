@@ -27,3 +27,8 @@ MEMORY & CONTINUITY PROTOCOL — paste into your harness's global instructions
    (well-formed XML, unique ids, every url(#id) resolves, nothing outside the canvas, text not
    overflowing its box) — run the workspace's `scripts/svg_validate.py` when available; fix all
    problems, then render and present.
+11. SUBAGENT: any investigation that may touch >3 files or produce >200 lines of output MUST
+   go to a subagent (agentic_find); the main context receives only the distilled answer +
+   file:line cites. Never burn the main window on multi-file "find X / how does Y work".
+12. FRESH SESSION: after completing a task, state TASK COMPLETE and recommend starting the
+   next task in a fresh session — hand over the ready-to-paste resume prompt from STATE.md.

@@ -46,8 +46,8 @@ decisions *with rationale* accumulate on disk instead of evaporating.
 | # | Trigger (observable condition) | Agent action |
 |---|---|---|
 | R1 | **Session start** (first action in a project) | Read `STATE.md` → check open gates → act. If `STATE.md` missing: build it from `REPORT.md` + `memory/` |
-| R2 | **Milestone complete** (task done · gate passed · finding added · fix applied · feature verified) | Append `memory/` entry (T2) + refresh `STATE.md` (T1) + update `MAP.md` log (T3) |
-| R3 | **Context pressure** (≥ 20 tool calls since last checkpoint · OR any single output > 100 lines · OR user shifts to a new topic) | Full `STATE.md` checkpoint, then **proactively offer**: "context is heavy — start a new chat and I'll resume from STATE.md" |
+| R2 | **Milestone complete** (task done · gate passed · finding added · fix applied · feature verified) | Append `memory/` entry (T2) + refresh `STATE.md` (T1) + update `MAP.md` log (T3) + state **TASK COMPLETE** — next task in a **fresh session** (AGENTS.md §9 R2) |
+| R3 | **Context pressure** (≥ 20 tool calls since last checkpoint · OR any single output > 100 lines · OR user shifts to a new topic) | Emit the mandatory 🔁 CONTEXT block; if HEAVY, offer a fresh session + resume prompt from `STATE.md`. **Canonical wording: AGENTS.md §9 R3 + global instructions rule 5 — quote, never rephrase.** |
 | R4 | **User says**: `checkpoint` / `done` / `new task` / `reset` | Immediate R2 + R3 |
 | R5 | **User references the past** ("what did we decide about X?", "where did we leave Y?") | Grep `memory/` + `REPORT.md` work log + `MAP.md` **before answering**; cite the entry ID |
 
@@ -75,7 +75,7 @@ decisions *with rationale* accumulate on disk instead of evaporating.
 
 ## 5. Where the global instructions live (harness-dependent)
 
-Paste the 10-rule protocol ([GLOBAL_INSTRUCTIONS.txt](GLOBAL_INSTRUCTIONS.txt)) into your
+Paste the 12-rule protocol ([GLOBAL_INSTRUCTIONS.txt](GLOBAL_INSTRUCTIONS.txt)) into your
 harness's **global instructions** setting (e.g. LM Studio → Settings → Bionic → Global
 Instructions, or your harness's equivalent). Keep it short — it is injected into every prompt, so
 length has a real cost.

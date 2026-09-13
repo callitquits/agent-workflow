@@ -153,6 +153,10 @@ log is append-only — never delete entries**.
 **5** MEDIUM · **2** LOW per open finding. Grades: A ≥ 90 · B ≥ 75 · C ≥ 60 · D ≥ 40 · F < 40.
 Re-score after each applied fix. For projects without graded findings, record `Health: n/a`.
 
+**Close-out verification:** before declaring code/build work done, a FRESH session or subagent
+reviews it against the plan ("report gaps, not style"); verdict to the work log. The session that
+made a change must never be the only one that grades it.
+
 ---
 
 ## 7. Tool usage
@@ -168,6 +172,12 @@ Re-score after each applied fix. For projects without graded findings, record `H
   changes are visible to each other.
 - **Conflict rule:** never run two builds/syncs of the same project at once (file locks);
   coordinate with the user.
+- **Subagent:** any investigation that may touch >3 files or produce >200 lines of output →
+  `agentic_find` (or the harness's subagent); the main context gets only the distilled answer +
+  file:line cites. Never burn the main window on multi-file "find X / how does Y work".
+- **Code index:** once a project has many source files, keep a map
+  (`docs/templates/CODE_MAP_TEMPLATE.md`) or an auto-generated symbol index (`scripts/gen_symbol_map.py`
+  for Java) and **grep it** to find "which file has X" before reading full files.
 
 ---
 
@@ -197,7 +207,8 @@ design, tier table, and templates live in [docs/MEMORY_ARCHITECTURE.md](docs/MEM
 - **R1 start** — read `STATE.md` first; don't re-derive settled facts; if missing, rebuild it
   from `REPORT.md` + `memory/`.
 - **R2 milestone** (task done · gate passed · finding added · fix applied · feature verified) —
-  append a `memory/` entry, refresh `STATE.md`, update `MAP.md`.
+  append a `memory/` entry, refresh `STATE.md`, update `MAP.md`, then state **TASK COMPLETE** —
+  the next task starts in a **FRESH session** (hand over the resume prompt from `STATE.md`).
 - **R3 context pressure** — see the checkpoint cadence below.
 - **R4** — user says `checkpoint` / `done` / `new task` / `reset` → immediate R2 + R3.
 - **R5 recall** — "what did we decide about X?", "where did we leave Y?" → grep `memory/` +
@@ -205,22 +216,14 @@ design, tier table, and templates live in [docs/MEMORY_ARCHITECTURE.md](docs/MEM
 - **R6 new concept** — a term is explained, the user asks "what is X?", or they seem confused →
   add/refresh `learnings/NNN-slug.md` + a row in `learnings/INDEX.md` (see §10).
 
-**Checkpoint cadence (the safety net — do NOT wait to be hit by the context limit):**
-- Checkpoint at **every task boundary** and after **~20 tool calls**, whichever comes first.
-- Watch the harness **Context** gauge. At **~50% of the window**, checkpoint and
-  **proactively offer a fresh session** to continue from `STATE.md`.
-- **MANDATORY context block — hard rule, emitted at EVERY checkpoint, no exceptions:**
-  ```
-  🔁 CONTEXT: <N> calls since last checkpoint · gauge ~<X>% (ask the user if you can't read it) · <OK | HEAVY>
-  ```
-  If **HEAVY** (gauge ≳ 50%, or the user says it's growing) the agent **must** offer a fresh
-  session and hand over the ready-to-paste resume prompt from the STATE file ("Resume prompt"
-  section; `docs/templates/STATE_TEMPLATE.md`). Skipping this block is a protocol violation
-  (rule hardened 2026-09-13 after a recorded breach in the droid workspace — see
-  `droid:memory/2026-09-13-006-context-pressure-rule.md`).
-- A fresh session then costs at most the *un-checkpointed delta* — not hours. A retry button does
-  **not** recover a dead session (it re-sends the same oversized context), so the defense is
-  *never travelling far from a checkpoint* + a window big enough for the task.
+**Checkpoint cadence (safety net — do NOT wait to be hit by the context limit):**
+- Checkpoint at **every task boundary** and after **~20 tool calls**; watch the **Context** gauge
+  and **offer a fresh session** around **~50%**.
+- **MANDATORY block — emit at EVERY checkpoint, no exceptions:**
+  `🔁 CONTEXT: <N> calls since last checkpoint · gauge ~<X>% · <OK | HEAVY>`
+- **HEAVY** (≳50% or the user says it's growing) → **must** offer a fresh session + the resume
+  prompt from `STATE.md`. Skipping = protocol violation (breach precedent:
+  `droid:memory/2026-09-13-006-context-pressure-rule.md`). Full cadence: MEMORY_ARCHITECTURE.md §2.
 
 **Non-negotiable:** nothing is deleted to save space (tiers are views, not cuts) · T2/T3 are
 append-only (superseded entries struck through with a pointer to the replacement) · every T2

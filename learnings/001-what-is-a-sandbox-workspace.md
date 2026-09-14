@@ -1,5 +1,7 @@
 # 001 — What is a sandbox workspace?
 
+Keywords: sandbox, workspace, isolation, green yellow red, rules, surface area, scope, agents.md
+
 **What it is.** A **sandbox** is one self-contained folder (the workspace root) that holds
 *everything* for a job — source, tools, outputs, notes — plus a written set of rules
 (`AGENTS.md`) that tells the agent what it may and may not do there. Nothing in the work is

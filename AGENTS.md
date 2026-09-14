@@ -87,6 +87,10 @@ Present this block and **stop, waiting for a yes/no**:
 - Any read/write operation touching data outside `<workspace-root>`.
 - Any operation that sends project data, credentials, or reports to a third party.
 
+> Optional second layer: `scripts/safety_guard.sh` (bash) / `scripts\safety_guard.bat` (cmd)
+> require a typed "yes" for destructive shell commands in the current session. A safety NET —
+> it does not cover harness file tools and is not a substitute for this protocol.
+>
 > A "just this once" exception is only valid if the user grants it **in this conversation**,
 > names the operation, and the agent records the approval in the work log.
 
@@ -111,12 +115,9 @@ Binding requirements (always in force — never downgrade to "informational"):
 - Findings → `REPORT.md` §3 with **severity** (CRITICAL / HIGH / MEDIUM / LOW), location
   (file/module/line), description, and recommended fix.
 - **Sensitive-data MUST-FLAG:** ANY access to, or exfiltration of, personal or secret data MUST
-  be a §3 finding — e.g. PII (names, emails, phone, location), credentials/tokens/secrets
-  (API keys, passwords, session cookies, signing keys), identifiers (device IDs, MAC, IP,
-  account IDs), financial data, health data, biometrics, private media, notification/usage
-  content. Floor: **HIGH** if the data can leave the environment or feeds profiling/
-  fingerprinting; **MEDIUM** only if strictly local and consistent with the project's stated
-  purpose.
+  be a §3 finding — PII, credentials/tokens/secrets, identifiers, financial/health/biometric
+  data, private media. Floor: **HIGH** if the data can leave the environment or feeds
+  profiling; **MEDIUM** only if strictly local and consistent with the project's stated purpose.
 - **STOP rule:** CRITICAL risk indicators (confirmed malware, active data exfiltration, a
   destructive or data-losing bug) → **halt all further work**, report to the user, and wait for a
   decision before continuing.
@@ -136,9 +137,6 @@ projects/<project-slug>/
 ├── MAP.md        # T3 journey & architecture map
 └── REPORT.md     # living session report (REQUIRED)
 ```
-
-Naming: `<project-slug>` = lowercase, hyphenated, no spaces (e.g. `auth-service`,
-`com-evil-notes`).
 
 ---
 
@@ -167,9 +165,8 @@ made a change must never be the only one that grades it.
 - Step-by-step recipes: [docs/WORKFLOWS.md](docs/WORKFLOWS.md).
 - Any local-only service (scanner, dev server, test harness) must run on `127.0.0.1` only and
   must never be exposed to a network.
-- If the user has a GUI IDE, it is their instrument for visual work; the agent handles CLI work
-  (building, analyzing, scanning, automation). Both operate on the same project folder, so
-  changes are visible to each other.
+- If the user has a GUI IDE, it is theirs for visual work; the agent handles CLI work
+  (building, analyzing, scanning, automation) — both operate on the same project folder.
 - **Conflict rule:** never run two builds/syncs of the same project at once (file locks);
   coordinate with the user.
 - **Subagent:** any investigation that may touch >3 files or produce >200 lines of output →
@@ -193,8 +190,8 @@ made a change must never be the only one that grades it.
 ## 9. Memory & continuity (self-triggered — the agent runs these automatically)
 
 Context is **resident** in the live window (re-processed every prompt) and **retrievable** on
-disk (grep on demand). Keep the conversation a *working buffer*, not an *archive*. The full
-design, tier table, and templates live in [docs/MEMORY_ARCHITECTURE.md](docs/MEMORY_ARCHITECTURE.md).
+disk (grep on demand) — keep the conversation a *working buffer*, not an *archive*. Full design,
+tier table, and templates: [docs/MEMORY_ARCHITECTURE.md](docs/MEMORY_ARCHITECTURE.md).
 
 **Tiers (binding for every project folder):**
 - **T1 hot** — `<project>/STATE.md` (≤ 80 lines): where we are, open gates, next actions — the
@@ -215,6 +212,8 @@ design, tier table, and templates live in [docs/MEMORY_ARCHITECTURE.md](docs/MEM
   `REPORT.md` + `MAP.md` **before** answering; cite the entry.
 - **R6 new concept** — a term is explained, the user asks "what is X?", or they seem confused →
   add/refresh `learnings/NNN-slug.md` + a row in `learnings/INDEX.md` (see §10).
+- **R7 audit (monthly)** — grep `memory/` for `breach|violation` → fix the rule or note why the
+  break was right (keeps the protocol honest).
 
 **Checkpoint cadence (safety net — do NOT wait to be hit by the context limit):**
 - Checkpoint at **every task boundary** and after **~20 tool calls**; watch the **Context** gauge
@@ -236,17 +235,14 @@ to `docs/LESSONS.md` at the moment they are learned, not at the end.
 ## 10. Learnings & diagrams (auto-triggered)
 
 **Learnings (rule R6).** The user is a beginner in the current domain. Keep `learnings/` current
-**without being asked**: when a concept is explained, the user asks "what is X?", or they seem
-confused — create `learnings/<NNN>-<slug>.md` (next number) in plain English with **What it is ·
-Why it matters · Where it shows up · Example (from our work) · Analogy · Related**, add a row to
-`learnings/INDEX.md` (summary + date), and extend the reading order if it fits the arc. Keep it
+**without being asked**: when a concept is explained, asked about, or confusing — create
+`learnings/<NNN>-<slug>.md` in plain English (**What it is · Why it matters · Where it shows up ·
+Example · Analogy · Related**) + a row in `learnings/INDEX.md` (summary + date). Keep it
 lightweight (~25–50 lines); never delete — correct in place. Skip trivialities and things the
 user already knows.
 
-**SVG / line diagrams — VALIDATION STEP (auto-triggered).** After generating or editing ANY SVG
-or line diagram, run `python scripts/svg_validate.py <path-to-svg>` **before presenting it**
-(checks: well-formed XML, unique ids, all `url(#id)` refs resolve, shapes/text/arrows inside the
-canvas, text not overflowing its box, arrow endpoints anchored to a shape). **Fix every FAIL**
-and re-run until PASS (warnings may remain if justified), then render and show it. If a render
-still looks off, treat it as a FAIL and re-check the geometry (label width, box size, arrow
-endpoints) rather than shipping it.
+**SVG / line diagrams (auto-triggered).** After generating or editing ANY SVG or line diagram,
+run `python scripts/svg_validate.py <path-to-svg>` **before presenting it** (well-formed XML,
+unique ids, `url(#id)` refs resolve, shapes/text/arrows inside the canvas, text not overflowing
+its box). **Fix every FAIL** and re-run until PASS (a render that still looks off is a FAIL —
+re-check the geometry rather than shipping it), then render and show it.

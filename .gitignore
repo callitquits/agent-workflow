@@ -40,3 +40,9 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+
+# --- Obsidian local app state (per-machine UI, not content) ---
+.obsidian/
+
+# --- Windows reserved-name accident file ---
+nul

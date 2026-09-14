@@ -1,5 +1,7 @@
 # Context refresh in the same chat (Bionic overflow handoff)
 
+Keywords: context refresh, bionic, overflow, handoff document, same chat, gauge, context window, fresh context
+
 **Added:** 2026-09-13 — user noticed the context gauge "reset" without starting a new chat.
 
 ## What is it?

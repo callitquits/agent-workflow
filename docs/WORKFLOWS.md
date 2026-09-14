@@ -48,6 +48,8 @@ is identical across lanes.
 6.  🟢 Triage          verify each hit in the source (kill false positives)
 7.  🟡 Report          findings → REPORT.md §3 (severity + location + recommendation); present to user
 8.  🔴 STOP RULE       CRITICAL risk indicators (malware / active exfil / destructive bug) → halt, report, wait
+                         user chooses: (a) halt + close-out, (b) deep-dive before deciding,
+                         (c) proceed with caution (log the choice in REPORT.md §1)
 ```
 
 **Software-development lane**
@@ -58,6 +60,8 @@ is identical across lanes.
 4.  🟢 Secret audit    scan repo for committed secrets (gitleaks/trufflehog or grep) → §3 finding
 5.  🟡 Build           first build into the project folder (🟡 on first run: dependency download)
 6.  🔴 STOP RULE       a destructive/data-losing bug in scope → halt, report, wait
+                         user chooses: (a) halt + close-out, (b) deep-dive before deciding,
+                         (c) proceed with caution (log the choice in REPORT.md §1)
 ```
 
 **Data / ML / research lane**
@@ -67,6 +71,8 @@ is identical across lanes.
 3.  🟢 Leakage/PII     scan for PII, secrets, train/test leakage → §3 finding (MUST-FLAG)
 4.  🟢 Baseline        minimal reproducible baseline (fit/train) into work/
 5.  🔴 STOP RULE       confirmed leaked/private data in scope → halt, report, wait
+                         user chooses: (a) halt + close-out, (b) deep-dive before deciding,
+                         (c) proceed with caution (log the choice in REPORT.md §1)
 ```
 
 **Exit criteria (all lanes):** the user has seen the findings table and said proceed (or not).

@@ -1,0 +1,3 @@
+# deletion_audit.log — append-only trail of pre_delete_check.py runs
+# Format: <ISO> | target=<path> | <CATEGORY> | exit=<code> | <status>
+# A RED/FORBIDDEN line with no matching user approval = a breach to review.

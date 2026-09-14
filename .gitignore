@@ -41,6 +41,10 @@ Thumbs.db
 *.tmp
 *.bak
 
+# --- Deletion audit trail: KEEP TRACKED (security) despite *.log above ---
+# A grep-able record of pre_delete_check.py runs (AGENTS.md §3 pre-check).
+!logs/deletion_audit.log
+
 # --- Obsidian local app state (per-machine UI, not content) ---
 .obsidian/
 

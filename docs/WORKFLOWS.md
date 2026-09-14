@@ -21,7 +21,7 @@ is identical across lanes.
 4.  🟢 Record evidence: sha256sum (or your hash tool) over input/  →  REPORT.md §1
 5.  🟢 Create STATE.md, REPORT.md, MAP.md from docs/templates/
 6.  🟡 State intake scope + authorization (AGENTS.md §4): "authorized to analyze? / task scope = …"
-7.  🔴 if the user asks to *move/delete* an original source → approval block
+7.  🔴 if the user asks to *move/delete* an original source → run `scripts/pre_delete_check.py` → approval block
 8.  Proceed to W1 (first-pass review) — MANDATORY before anything else
 ```
 

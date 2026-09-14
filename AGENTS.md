@@ -90,6 +90,10 @@ Present this block and **stop, waiting for a yes/no**:
 > Optional second layer: `scripts/safety_guard.sh` (bash) / `scripts\safety_guard.bat` (cmd)
 > require a typed "yes" for destructive shell commands in the current session. A safety NET —
 > it does not cover harness file tools and is not a substitute for this protocol.
+> **Pre-check (mandatory for file tools):** before any `delete` / `replace_file` tool call, run
+> `python scripts/pre_delete_check.py <target> --session <active-project>` and surface its output —
+> out-of-project / evidence / out-of-workspace targets are RED. It writes every call to
+> `logs/deletion_audit.log`, a grep-able trail so a breach is caught in the record, not later.
 >
 > A "just this once" exception is only valid if the user grants it **in this conversation**,
 > names the operation, and the agent records the approval in the work log.
